@@ -6241,3 +6241,56 @@ h1.aim-title {
     color: var(--ink-muted);
     cursor: not-allowed;
 }
+
+/* ---- homepage: main column on the left, latest news down the right ---- */
+
+.home-container {
+    max-width: calc(var(--ink-measure) + 300px + 4rem + 6rem);
+}
+
+.home-layout {
+    display: grid;
+    grid-template-columns: minmax(0, var(--ink-measure)) minmax(0, 300px);
+    gap: 4rem;
+    align-items: start;
+}
+
+.home-main {
+    min-width: 0;
+}
+
+.home-news > h1:first-child {
+    margin-top: 0;
+}
+
+.home-news .news li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+@media (max-width: 1080px) {
+    .home-container {
+        max-width: calc(var(--ink-measure) + 6rem);
+    }
+
+    .home-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+
+    .home-news > h1:first-child {
+        margin-top: 3.5rem;
+    }
+}
+
+/* company logos beside each experience entry */
+.work-col .exp {
+    grid-template-columns: 28px 1fr;
+    column-gap: 0.85rem;
+}
+
+.exp-logo {
+    border-color: var(--ink-rule);
+}

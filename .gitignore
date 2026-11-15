@@ -25,3 +25,6 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+# Abacus high five counter admin key (reset/set the count)
+.abacus-admin.json

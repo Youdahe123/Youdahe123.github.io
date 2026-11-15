@@ -1,5 +1,7 @@
-// The high five widget on the landing page. The count lives in KV behind
-// /api/highfive; this file is only the hand that taps it. The celebration is
+// The high five widget on the landing page. GitHub Pages has no server, so the
+// count lives in Abacus (abacus.jasoncameron.dev), a free hosted counter that
+// any site can call. The admin key for resetting it is in .abacus-admin.json,
+// which is gitignored. The celebration is
 // canvas-confetti (vendor/confetti.min.js), which is optional: without it the
 // widget still counts, it just does not throw hands across the page.
 (function highFive() {
@@ -9,6 +11,9 @@
     const button = document.getElementById('highFiveButton');
     const number = document.getElementById('highFiveNumber');
     const note = document.getElementById('highFiveNote');
+
+    const COUNTER = 'https://abacus.jasoncameron.dev';
+    const KEY = 'youdahe123.github.io/highfive';
 
     const STORAGE_KEY = 'highfived';
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,7 +51,7 @@
             if (value) localStorage.setItem(STORAGE_KEY, '1');
             else localStorage.removeItem(STORAGE_KEY);
         } catch {
-            // Private mode. The server remembers anyway.
+            // Private mode. They can high five again next visit; it is one click.
         }
     }
 
@@ -100,33 +105,33 @@
         count = optimistic;
         setMine(true);
 
-        fetch('/api/highfive', { method: 'POST' })
+        fetch(`${COUNTER}/hit/${KEY}`)
             .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
             .then((data) => {
-                if (typeof data.count !== 'number') return;
-                render(data.count, data.count !== count);
-                count = data.count;
+                if (typeof data.value !== 'number') return;
+                render(data.value, data.value !== count);
+                count = data.value;
             })
             .catch(() => {
                 // The optimistic bump stands for this visit rather than
-                // flickering back down; the next load reads the truth.
+                // flickering back down, but the click never landed, so drop
+                // the flag and let them try again next load.
+                try { localStorage.removeItem(STORAGE_KEY); } catch {}
             })
             .finally(() => {
                 inFlight = false;
             });
     });
 
-    fetch('/api/highfive')
+    fetch(`${COUNTER}/get/${KEY}`)
         .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
         .then((data) => {
-            if (typeof data.count !== 'number') return;
-            render(data.count, true);
-            count = data.count;
-            // The server is the authority, and it wins even when it disagrees
-            // with local storage. Someone whose click never landed, because the
-            // API was down or their marker aged out, gets to high five again
-            // instead of being locked out by a stale flag in their browser.
-            setMine(data.you === true);
+            if (typeof data.value !== 'number') return;
+            render(data.value, true);
+            count = data.value;
+            // Abacus only counts; it cannot tell who clicked. The flag in this
+            // browser is what keeps one person to one high five.
+            setMine(mine);
         })
         .catch(() => {
             // No count, no widget. Better than a sticker advertising a zero
