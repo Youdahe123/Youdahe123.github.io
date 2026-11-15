@@ -49,6 +49,12 @@
                 return;
             }
 
+            if (post.locked) {
+                document.title = `Locked · youdahe.com`;
+                container.innerHTML = `<p>${LOCK_ICON} This post is locked.</p><a href="writing.html" class="post-back">back to writing</a>`;
+                return;
+            }
+
             document.title = `${post.title} · youdahe.com`;
             const body = renderPostContent(post.content);
 

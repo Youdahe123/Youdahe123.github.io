@@ -273,6 +273,9 @@
             list.innerHTML = posts.slice(0, 8).map(p => {
                 const d = new Date(p.date);
                 const dateStr = d.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+                if (p.locked) {
+                    return `<li><span class="post-date-sm">${dateStr}</span> <span class="post-locked-title" title="This post is locked">${LOCK_ICON} ${p.title}</span></li>`;
+                }
                 return `<li><span class="post-date-sm">${dateStr}</span> <a href="post.html?id=${p.id}">${p.title}</a></li>`;
             }).join('');
         }).catch(() => {

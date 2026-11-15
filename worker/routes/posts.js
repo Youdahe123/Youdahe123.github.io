@@ -14,7 +14,8 @@ export default async function handler(request, env) {
   if (request.method === 'GET') {
     const posts = await readJSON(env, 'posts.json', []);
     posts.sort((a, b) => new Date(b.date) - new Date(a.date));
-    return json(posts);
+    // Locked posts are listed but their text never leaves the server.
+    return json(posts.map((p) => (p.locked ? { ...p, content: '' } : p)));
   }
 
   const denied = await requireAuth(request, env);

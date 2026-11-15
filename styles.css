@@ -6219,3 +6219,25 @@ h1.aim-title {
         font-size: 21px;
     }
 }
+
+/* Locked posts: listed with a lock, not clickable. */
+.lock-icon {
+    display: inline-block;
+    vertical-align: -1px;
+    color: var(--ink-muted);
+}
+
+.post-item.post-locked {
+    cursor: not-allowed;
+}
+
+.post-item.post-locked .post-heading,
+.post-item.post-locked:hover .post-heading {
+    text-decoration: none;
+    color: var(--ink-muted);
+}
+
+.post-locked-title {
+    color: var(--ink-muted);
+    cursor: not-allowed;
+}
