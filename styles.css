@@ -6294,3 +6294,50 @@ h1.aim-title {
 .exp-logo {
     border-color: var(--ink-rule);
 }
+
+/* Disclaimer shown before a post opens. */
+.disclaimer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+}
+
+.disclaimer-box {
+    max-width: 360px;
+    width: 100%;
+    padding: 24px;
+    background: var(--ink-bg);
+    color: var(--ink-fg);
+    border: 1px solid var(--ink-rule);
+    border-radius: 8px;
+    font-family: var(--ink-font);
+    text-align: center;
+}
+
+.disclaimer-box p {
+    margin: 0 0 18px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.disclaimer-btn {
+    font: inherit;
+    font-size: 14px;
+    padding: 6px 18px;
+    background: transparent;
+    color: var(--ink-fg);
+    border: 1px solid var(--ink-rule);
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.disclaimer-btn:hover {
+    border-color: var(--ink-muted);
+}

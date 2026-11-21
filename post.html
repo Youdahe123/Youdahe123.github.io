@@ -55,6 +55,8 @@
                 return;
             }
 
+            await showDisclaimer();
+
             document.title = `${post.title} · youdahe.com`;
             const body = renderPostContent(post.content);
 
@@ -69,6 +71,30 @@
 
             loadGiscus();
         })();
+
+        // Shown before a post opens, once per browser session.
+        function showDisclaimer() {
+            const KEY = 'disclaimerSeen';
+            try { if (sessionStorage.getItem(KEY)) return Promise.resolve(); } catch (e) {}
+            return new Promise(resolve => {
+                const overlay = document.createElement('div');
+                overlay.className = 'disclaimer-overlay';
+                overlay.innerHTML = `
+                    <div class="disclaimer-box" role="dialog" aria-modal="true" aria-labelledby="disclaimerText">
+                        <p id="disclaimerText">The views here are my own and don't reflect those of my employer.</p>
+                        <button type="button" class="disclaimer-btn">Continue</button>
+                    </div>
+                `;
+                document.body.appendChild(overlay);
+                const btn = overlay.querySelector('.disclaimer-btn');
+                btn.focus();
+                btn.addEventListener('click', () => {
+                    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+                    overlay.remove();
+                    resolve();
+                });
+            });
+        }
 
         // Comments + reactions are handled by giscus (GitHub Discussions);
         // see https://giscus.app. Config values below come from that page
