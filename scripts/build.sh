@@ -26,6 +26,8 @@ rsync -a . _site/ \
   --exclude '.nojekyll' \
   --exclude '.env' \
   --exclude '.env.*' \
+  --exclude '.dev.vars' \
+  --exclude '.abacus-admin.json' \
   --exclude '*.md' \
   --exclude 'youdahe.com' \
   --exclude 'data/daily.json' \

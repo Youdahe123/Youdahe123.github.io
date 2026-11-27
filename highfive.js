@@ -16,11 +16,42 @@
     const KEY = 'youdahe123.github.io/highfive';
 
     const STORAGE_KEY = 'highfived';
+    const CACHE_KEY = 'highfiveCount';
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    let count = null;
-    let mine = localStorage.getItem(STORAGE_KEY) === '1';
+    // Abacus runs on Fly, which suspends idle apps, so the first request after
+    // a quiet spell can hang for a long time. Never let the widget wait on it:
+    // show the last count this browser saw right away, accept clicks at once,
+    // and give each request a deadline.
+    const TIMEOUT_MS = 6000;
+
+    function readStore(key) {
+        try { return localStorage.getItem(key); } catch { return null; }
+    }
+    function writeStore(key, value) {
+        try { localStorage.setItem(key, value); } catch {}
+    }
+
+    const cached = Number(readStore(CACHE_KEY));
+    let count = Number.isFinite(cached) && readStore(CACHE_KEY) !== null ? cached : null;
+    let mine = readStore(STORAGE_KEY) === '1';
     let inFlight = false;
+
+    function fetchCount(path, attempts = 2) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+        return fetch(`${COUNTER}/${path}/${KEY}`, { signal: controller.signal, cache: 'no-store' })
+            .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
+            .then((data) => {
+                if (typeof data.value !== 'number') return Promise.reject('bad payload');
+                writeStore(CACHE_KEY, String(data.value));
+                return data.value;
+            })
+            .catch((err) => (attempts > 1 ? fetchCount(path, attempts - 1) : Promise.reject(err)))
+            .finally(() => clearTimeout(timer));
+    }
+
+    number.textContent = count === null ? '\u2026' : count.toLocaleString();
 
     // Count up to the new number instead of snapping to it. Short enough that
     // it reads as a tick, not an animation you have to wait out.
@@ -95,22 +126,24 @@
         // A second click is a real thing to do and should feel like something,
         // but it is not a second person, so it never touches the server and
         // does not get the confetti.
-        if (mine || inFlight || count === null) return;
+        // The count does not have to be loaded first: the hit itself returns
+        // the new total, so a click before the first fetch lands still counts.
+        if (mine || inFlight) return;
 
         inFlight = true;
         celebrate();
 
-        const optimistic = count + 1;
-        render(optimistic, true);
-        count = optimistic;
+        if (count !== null) {
+            const optimistic = count + 1;
+            render(optimistic, true);
+            count = optimistic;
+        }
         setMine(true);
 
-        fetch(`${COUNTER}/hit/${KEY}`)
-            .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-            .then((data) => {
-                if (typeof data.value !== 'number') return;
-                render(data.value, data.value !== count);
-                count = data.value;
+        fetchCount('hit', 1)
+            .then((value) => {
+                render(value, value !== count);
+                count = value;
             })
             .catch(() => {
                 // The optimistic bump stands for this visit rather than
@@ -123,19 +156,21 @@
             });
     });
 
-    fetch(`${COUNTER}/get/${KEY}`)
-        .then((res) => (res.ok ? res.json() : Promise.reject(res.status)))
-        .then((data) => {
-            if (typeof data.value !== 'number') return;
-            render(data.value, true);
-            count = data.value;
-            // Abacus only counts; it cannot tell who clicked. The flag in this
-            // browser is what keeps one person to one high five.
-            setMine(mine);
+    // Abacus only counts; it cannot tell who clicked. The flag in this
+    // browser is what keeps one person to one high five.
+    setMine(mine);
+
+    fetchCount('get')
+        .then((value) => {
+            // A click may have landed first and already set a newer total.
+            if (inFlight) return;
+            render(value, true);
+            count = value;
         })
         .catch(() => {
-            // No count, no widget. Better than a sticker advertising a zero
-            // that never moves, which is what GitHub Pages would show.
-            root.hidden = true;
+            // Keep the last known count if there is one. With nothing to show
+            // at all, hide the widget rather than advertise a number that
+            // never moves.
+            if (count === null && !mine) root.hidden = true;
         });
 }());
