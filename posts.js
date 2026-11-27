@@ -10,9 +10,14 @@ const POSTS_SEED = 'data/posts.json';
 // public build and the API, so the lock is real, not just a hidden link.
 const LOCK_ICON = '<svg class="lock-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Locked" role="img"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>';
 
-async function getPosts() {
+// Posts marked `draft: true` never appear in a listing. They open only by
+// direct link, for previewing locally, and build.sh strips them from the
+// public build entirely.
+async function getPosts({ includeDrafts = false } = {}) {
     const posts = (await fetchJSON(POSTS_API)) || (await fetchJSON(POSTS_SEED)) || [];
-    return posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+    return posts
+        .filter(p => includeDrafts || !p.draft)
+        .sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
 // Returns null instead of throwing so getPosts can fall through to the seed.
@@ -43,7 +48,7 @@ async function deletePost(id) {
 }
 
 async function getPost(id) {
-    const posts = await getPosts();
+    const posts = await getPosts({ includeDrafts: true });
     return posts.find(p => p.id === id) || null;
 }
 
@@ -60,23 +65,78 @@ async function uploadImage(file) {
     return data.url;
 }
 
+function escapeHTML(text) {
+    return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+// Post bodies are one block per line. Supported markup:
+//   ## heading, ### subheading, - list item (consecutive lines form one list),
+//   > caption (a figure caption under a diagram or image),
+//   {{img:URL}}, {{youtube:ID}}, {{shot:text}} (a placeholder for a screenshot
+//   still to be added), and ``` fenced blocks, kept verbatim and monospaced,
+//   for code and ASCII diagrams. Anything else becomes a paragraph.
 function renderPostContent(content) {
-    return content.split('\n').filter(l => l.trim()).map(line => {
-        const imgMatch = line.trim().match(/^\{\{img:(.+?)\}\}$/);
+    const out = [];
+    const lines = content.split('\n');
+    let list = null;
+
+    const closeList = () => {
+        if (list) { out.push(`<ul class="post-list">${list.join('')}</ul>`); list = null; }
+    };
+
+    for (let i = 0; i < lines.length; i++) {
+        const raw = lines[i];
+        const line = raw.trim();
+
+        const fence = line.match(/^```(\w*)$/);
+        if (fence) {
+            closeList();
+            const block = [];
+            while (++i < lines.length && lines[i].trim() !== '```') block.push(lines[i]);
+            const kind = fence[1] === 'diagram' ? ' post-diagram' : '';
+            out.push(`<pre class="post-pre${kind}"><code>${escapeHTML(block.join('\n'))}</code></pre>`);
+            continue;
+        }
+
+        if (!line) continue;
+
+        const item = line.match(/^-\s+(.+)$/);
+        if (item) {
+            (list ||= []).push(`<li>${item[1]}</li>`);
+            continue;
+        }
+        closeList();
+
+        const imgMatch = line.match(/^\{\{img:(.+?)\}\}$/);
         if (imgMatch) {
-            return `<img src="${imgMatch[1]}" alt="Post image" class="post-image">`;
+            out.push(`<img src="${imgMatch[1]}" alt="Post image" class="post-image">`);
+            continue;
         }
         // `{{youtube:ID}}` or `{{youtube:ID?start=SECONDS}}` becomes a playable embed
-        const ytMatch = line.trim().match(/^\{\{youtube:([\w-]{11})(?:\?start=(\d+))?\}\}$/);
+        const ytMatch = line.match(/^\{\{youtube:([\w-]{11})(?:\?start=(\d+))?\}\}$/);
         if (ytMatch) {
             const start = ytMatch[2] ? `?start=${ytMatch[2]}` : '';
-            return `<div class="post-video"><iframe src="https://www.youtube-nocookie.com/embed/${ytMatch[1]}${start}" title="YouTube video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+            out.push(`<div class="post-video"><iframe src="https://www.youtube-nocookie.com/embed/${ytMatch[1]}${start}" title="YouTube video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`);
+            continue;
         }
+        const shot = line.match(/^\{\{shot:(.+)\}\}$/);
+        if (shot) {
+            // Placeholders are a writing aid: shown on a local preview, never live.
+            if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+                out.push(`<div class="post-shot"><span class="post-shot-label">screenshot to add</span>${shot[1]}</div>`);
+            }
+            continue;
+        }
+        const h3 = line.match(/^###\s+(.+)$/);
+        if (h3) { out.push(`<h3 class="post-h3">${h3[1]}</h3>`); continue; }
         // `## text` on its own line becomes a section heading
-        const headingMatch = line.trim().match(/^##\s+(.+)$/);
-        if (headingMatch) {
-            return `<h2 class="post-h2">${headingMatch[1]}</h2>`;
-        }
-        return `<p>${line}</p>`;
-    }).join('');
+        const headingMatch = line.match(/^##\s+(.+)$/);
+        if (headingMatch) { out.push(`<h2 class="post-h2">${headingMatch[1]}</h2>`); continue; }
+        const caption = line.match(/^>\s+(.+)$/);
+        if (caption) { out.push(`<p class="post-caption">${caption[1]}</p>`); continue; }
+
+        out.push(`<p>${line}</p>`);
+    }
+    closeList();
+    return out.join('');
 }

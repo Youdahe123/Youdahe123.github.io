@@ -38,12 +38,13 @@ rsync -a . _site/ \
 # out of the build: a static asset is readable by anyone, and the /api gate
 # would not apply. Those two live only in KV, loaded by `npm run seed`.
 
+# Drafts are dropped from the public build entirely.
 # Locked posts keep their title and preview, but their text must not ship as a
 # public file, so it is blanked in the staged copy. The repo keeps the original.
 python3 - <<'PY'
 import json
 p = "_site/data/posts.json"
-posts = json.load(open(p))
+posts = [post for post in json.load(open(p)) if not post.get("draft")]
 for post in posts:
     if post.get("locked"):
         post["content"] = ""

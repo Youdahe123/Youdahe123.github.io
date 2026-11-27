@@ -6341,3 +6341,63 @@ h1.aim-title {
 .disclaimer-btn:hover {
     border-color: var(--ink-muted);
 }
+
+/* ---- post body extras: subheadings, lists, code and diagrams, captions ---- */
+
+.post-body .post-h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 1.75rem 0 0.6rem;
+}
+
+.post-body .post-list {
+    margin: 0 0 1.25rem 1.25rem;
+    padding: 0;
+}
+
+.post-body .post-list li {
+    margin-bottom: 0.4rem;
+}
+
+.post-body .post-pre {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+    background: var(--ink-panel, rgba(127, 127, 127, 0.08));
+    border: 1px solid var(--ink-rule, rgba(127, 127, 127, 0.25));
+    border-radius: 2px;
+    padding: 0.9rem 1rem;
+    margin: 1.25rem 0 0.6rem;
+    overflow-x: auto;
+    white-space: pre;
+    color: var(--ink-fg, var(--text-color));
+}
+
+.post-body .post-diagram {
+    line-height: 1.35;
+}
+
+.post-body .post-caption {
+    font-size: 13.5px;
+    line-height: 1.6;
+    opacity: 0.75;
+    margin: 0 0 1.75rem;
+}
+
+.post-body .post-shot {
+    border: 1px dashed var(--ink-rule, rgba(127, 127, 127, 0.4));
+    padding: 0.75rem 1rem;
+    margin: 0 0 1.75rem;
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.post-body .post-shot-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.6;
+    margin-bottom: 0.25rem;
+}
