@@ -6401,3 +6401,454 @@ h1.aim-title {
     opacity: 0.6;
     margin-bottom: 0.25rem;
 }
+
+/* ---- homepage media rail: a slow, endless vertical scroll down the left ---- */
+
+.home-media > h1:first-child {
+    margin-top: 0;
+}
+
+.home-media {
+    position: sticky;
+    top: 2rem;
+}
+
+.mr {
+    height: min(720px, calc(100vh - 8rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    /* fade in and out at the edges instead of a hard frame */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+}
+
+.mr::-webkit-scrollbar {
+    display: none;
+}
+
+.mr-track {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.mr-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.mr-head h1 {
+    margin-top: 0;
+}
+
+.mr-expand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.45rem;
+    margin-right: -0.45rem;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: var(--ink-faint);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.15s ease, background 0.15s ease;
+}
+
+.mr-expand:hover {
+    color: var(--ink-fg);
+    background: var(--ink-panel);
+}
+
+.mr-item {
+    margin: 0;
+    padding: 0 0 2.75rem;
+}
+
+.mr-item::before {
+    content: none;
+}
+
+.mr-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.65rem;
+    border: 0;
+    padding: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--ink-panel);
+}
+
+.mr-frame-tall {
+    aspect-ratio: 9 / 16;
+}
+
+.mr-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.mr-yt {
+    cursor: pointer;
+}
+
+.mr-yt img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.85);
+    transition: filter 0.3s ease;
+}
+
+.mr-yt:hover img {
+    filter: none;
+}
+
+.mr-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 42px;
+    height: 42px;
+    margin: -21px 0 0 -21px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+}
+
+.mr-meta {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+    margin-bottom: 0.2rem;
+}
+
+.mr-src {
+    text-transform: lowercase;
+    color: var(--ink-muted);
+}
+
+.mr-src::after {
+    content: "\00b7";
+    margin-left: 0.5rem;
+    color: var(--ink-faint);
+}
+
+.mr-title {
+    display: block;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--ink-fg);
+    text-decoration: none;
+}
+
+.mr-title:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.mr-item-text .mr-title {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.35;
+}
+
+.mr-excerpt {
+    margin: 0.35rem 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.mr-links {
+    display: flex;
+    gap: 0.9rem;
+    font-size: 12px;
+    margin-top: 0.75rem;
+}
+
+
+/* three columns when there is room: media, main, news */
+@media (min-width: 1440px) {
+    .home-container {
+        max-width: calc(260px + var(--ink-measure) + 300px + 8rem + 6rem);
+    }
+
+    .home-layout {
+        grid-template-columns: minmax(0, 260px) minmax(0, var(--ink-measure)) minmax(0, 300px);
+    }
+}
+
+/* narrower: the rail moves under the news column */
+@media (max-width: 1439px) and (min-width: 1081px) {
+    .home-layout {
+        grid-template-areas: "main news" "main media";
+    }
+
+    .home-main { grid-area: main; }
+    .home-news { grid-area: news; }
+
+    .home-media {
+        grid-area: media;
+        position: static;
+        margin-top: 3rem;
+    }
+}
+
+@media (max-width: 1080px) {
+    .home-media {
+        position: static;
+        order: 3;
+        max-width: 360px;
+    }
+
+    .home-media > h1:first-child {
+        margin-top: 3.5rem;
+    }
+
+    .home-main { order: 1; }
+    .home-news { order: 2; }
+}
+
+/* ---- media gallery: everything at once, a Notion-style gallery view ---- */
+
+body.mg-open {
+    overflow: hidden;
+}
+
+.mg {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 4vh 1.5rem;
+}
+
+/* display: grid above would otherwise override [hidden] and leave an
+   invisible layer over the page that eats every click */
+.mg[hidden] {
+    display: none;
+}
+
+.mg-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+.mg-panel {
+    position: relative;
+    width: min(1100px, 100%);
+    height: min(860px, 92vh);
+    display: flex;
+    flex-direction: column;
+    background: var(--ink-bg);
+    color: var(--ink-fg);
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--ink-rule), 0 24px 80px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.mg.is-in .mg-backdrop { opacity: 1; }
+.mg.is-in .mg-panel { opacity: 1; transform: none; }
+
+.mg-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1.6rem 2.5rem 0.5rem;
+}
+
+.mg-crumb {
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-bottom: 0.9rem;
+}
+
+.mg-title {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.mg-close {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+}
+
+.mg-close:hover {
+    background: var(--ink-panel);
+    color: var(--ink-fg);
+}
+
+.mg-tabs {
+    display: flex;
+    gap: 0.25rem;
+    justify-content: flex-start;
+    margin: 0;
+    padding: 0.9rem 2.5rem 0.6rem;
+    border-bottom: 1px solid var(--ink-rule);
+    overflow-x: auto;
+}
+
+.mg-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--ink-muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.mg-tab span {
+    font-size: 11px;
+    color: var(--ink-faint);
+    font-variant-numeric: tabular-nums;
+}
+
+.mg-tab:hover {
+    background: var(--ink-panel);
+}
+
+.mg-tab.is-on {
+    color: var(--ink-fg);
+    background: var(--ink-panel);
+    box-shadow: inset 0 0 0 1px var(--ink-rule);
+}
+
+.mg-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.5rem 2.5rem 3rem;
+}
+
+/* masonry, so tall TikToks and short posts sit together without gaps */
+.mg-grid {
+    columns: 4 220px;
+    column-gap: 1rem;
+}
+
+.mg-card {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px var(--ink-rule);
+    background: var(--ink-bg);
+    transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.mg-card:hover {
+    box-shadow: 0 0 0 1px var(--ink-faint), 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.mg-cover.mr-frame {
+    margin: 0;
+    border-radius: 0;
+}
+
+.mg-cover-text {
+    display: block;
+    padding: 1rem 1rem 0;
+    height: 140px;
+    overflow: hidden;
+    background: var(--ink-panel);
+    color: var(--ink-muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-decoration: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+}
+
+.mg-info {
+    padding: 0.7rem 0.85rem 0.8rem;
+}
+
+.mg-name {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--ink-fg);
+    text-decoration: none;
+}
+
+.mg-name:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.mg-props {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.45rem;
+    font-size: 12px;
+    color: var(--ink-faint);
+}
+
+/* Notion-ish select tags, muted so they work in both themes */
+.mg-tag {
+    padding: 0.05rem 0.4rem;
+    border-radius: 3px;
+    font-size: 11.5px;
+    color: var(--ink-fg);
+}
+
+.mg-tag-tiktok { background: rgba(255, 0, 80, 0.16); }
+.mg-tag-youtube { background: rgba(255, 60, 40, 0.16); }
+.mg-tag-substack { background: rgba(255, 140, 30, 0.18); }
+.mg-tag-writing { background: rgba(60, 130, 255, 0.16); }
+
+@media (max-width: 640px) {
+    .mg { padding: 0; }
+    .mg-panel { height: 100vh; border-radius: 0; }
+    .mg-top, .mg-tabs, .mg-body { padding-left: 1.25rem; padding-right: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mg-backdrop, .mg-panel { transition: none; }
+}

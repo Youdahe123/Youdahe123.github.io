@@ -24,9 +24,26 @@
         </div>
 
         <div class="home-layout">
+        <aside class="home-media prose" aria-label="Media">
+            <div class="mr-head">
+                <h1>Media</h1>
+                <button class="mr-expand" id="mediaExpand" type="button" aria-label="Open all media" title="open all media">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                    <span>expand</span>
+                </button>
+            </div>
+            <div class="mr" id="mediaRail">
+                <ul class="mr-track"></ul>
+            </div>
+            <p class="mr-links">
+                <a href="https://www.tiktok.com/@dahe928" target="_blank" rel="noopener noreferrer">tiktok</a>
+                <a href="https://substack.com/@youdahe" target="_blank" rel="noopener noreferrer">substack</a>
+                <a href="writing.html">writing</a>
+            </p>
+        </aside>
         <div class="home-main">
         <div class="prose">
-            <p class="intro">Hi! I'm a cs and statistics student at Minnesota State Mankato, and I'm joining <a href="https://www.datadoghq.com/" target="_blank" rel="noopener noreferrer">Datadog</a> in New York this summer as a software engineer intern. At <a href="https://www.nmdp.org/" target="_blank" rel="noopener noreferrer">NMDP</a> I'm splitting a legacy .NET monolith into domain-bounded Java services over gRPC and Kafka at sub-second latency. Before that: a self-service app at <a href="https://www.libertymutual.com/" target="_blank" rel="noopener noreferrer">Liberty Mutual</a> that cut AIX decommissioning from three weeks to a day, a Java/Spring ingestion and hybrid retrieval pipeline over 50K+ docs at <a href="https://www.medica.com/" target="_blank" rel="noopener noreferrer">Medica</a>, and the ingestion layer under a 500K-entry platform at <a href="https://www.medtronic.com/" target="_blank" rel="noopener noreferrer">Medtronic</a>. My <a href="https://gustavus.edu/" target="_blank" rel="noopener noreferrer">research</a> at Gustavus was a voice-conditioned LayoutLMv3 form pipeline, 60 minutes to 15, shown at Macksey and PRISM. On my own: <a href="https://youdahedb.dev/" target="_blank" rel="noopener noreferrer">youdaheDB</a>, a distributed database engine in Rust, and <a href="pdf/docere_technical_report.pdf" target="_blank" rel="noopener noreferrer">docere</a>, an AI tutoring platform with $25K raised and 500+ students learning faster. Always up for a <a href="https://cal.com/youdahe-asfaw-np88fc/30min" target="_blank" rel="noopener noreferrer">chat</a>.</p>
+            <p class="intro">Hi! I'm a cs and statistics student at Minnesota State Mankato and an incoming software engineer intern at <a href="https://www.datadoghq.com/" target="_blank" rel="noopener noreferrer">Datadog</a>. I work on backend and data systems: event-driven services over gRPC and Kafka, retrieval pipelines, and <a href="https://youdahedb.dev/" target="_blank" rel="noopener noreferrer">youdaheDB</a>, a distributed database engine in Rust. I also built <a href="pdf/docere_technical_report.pdf" target="_blank" rel="noopener noreferrer">docere</a>, an AI tutoring platform. Always up for a <a href="https://cal.com/youdahe-asfaw-np88fc/30min" target="_blank" rel="noopener noreferrer">chat</a>.</p>
 
             <p class="status"><span class="status-dot"></span><span id="statusText">loading...</span></p>
 
@@ -76,7 +93,7 @@
                         </div>
                         <div class="exp-role">Software Engineer Intern &middot; Minneapolis, MN</div>
                         <ul class="role-list">
-                            <li>Data platform team supporting donor&ndash;patient matching infrastructure.</li>
+                            <li>Decomposing a monolith into domain-bounded, event-driven distributed services for donor&ndash;patient matching.</li>
                         </ul>
                     </div>
                 </div>
@@ -90,8 +107,7 @@
                         </div>
                         <div class="exp-role">Software Engineer Intern &middot; Portsmouth, NH</div>
                         <ul class="role-list">
-                            <li>Built a self-service app automating AIX node retirement for the REX platform team. Real-time connection monitoring replaced manual sign-off from up to 20 engineers, cutting decommission time from 2&ndash;3 weeks to 1 day. Used to retire 15+ nodes.</li>
-                            <li>Supported the on-prem to Kubernetes migration: StatefulSets, PVC-backed storage, CNI-configured pod networking.</li>
+                            <li>Self-service orchestration with real-time connection monitoring for decommissioning legacy compute nodes across a decentralized fleet.</li>
                         </ul>
                     </div>
                 </div>
@@ -105,8 +121,7 @@
                         </div>
                         <div class="exp-role">Software Engineer Intern &middot; Minnetonka, MN</div>
                         <ul class="role-list">
-                            <li>Shipped a document ingestion pipeline to production over 50K+ internal documents, covering chunking, embedding generation, and vector indexing with metadata filtering. 95% precision and recall on a held-out 100+ conversation LLM-as-a-judge eval set.</li>
-                            <li>Built hybrid sparse-dense retrieval and reranking for a stateful onboarding assistant handling document Q&amp;A, page routing, and provider support; cut onboarding task time from a week to 2 days in QA.</li>
+                            <li>Hybrid sparse-dense retrieval and reranking over a vector-indexed corpus for a stateful, multi-turn onboarding assistant.</li>
                         </ul>
                     </div>
                 </div>
@@ -120,8 +135,7 @@
                         </div>
                         <div class="exp-role">Machine Learning Research Assistant &middot; Saint Peter, MN</div>
                         <ul class="role-list">
-                            <li>Document intelligence pipeline in Python (Azure Form Recognizer + LayoutLMv3) extracting structured fields from I-9s, W-2s, and tax-exempt forms, cutting processing from 60 minutes to 15 in A/B testing against the manual workflow.</li>
-                            <li>Made extraction language-agnostic by reading layout, field position, and visual structure instead of keyword rules: 85% field accuracy across scans, photos, and digital forms. Presented at four national symposia, including Johns Hopkins Macksey and UChicago PRISM.</li>
+                            <li>Layout-aware multimodal document understanding for language-agnostic structured field extraction.</li>
                         </ul>
                     </div>
                 </div>
@@ -135,8 +149,7 @@
                         </div>
                         <div class="exp-role">Software Engineer Intern &middot; Mounds View, MN</div>
                         <ul class="role-list">
-                            <li>Built core ingestion for a centralized data platform consolidating 500K+ entries from fragmented legacy sources (Excel inventories, YAML configs, device telemetry, event logs, MP4 diagnostics), built as a stateless, modular layer that normalized formats without coupling data availability to individual team services.</li>
-                            <li>Added record-level validation and logging to surface failed and incomplete ingestions automatically, replacing manual line-by-line review.</li>
+                            <li>Stateless, decoupled ingestion layer for normalizing heterogeneous legacy sources into a centralized data platform.</li>
                         </ul>
                     </div>
                 </div>
@@ -256,6 +269,25 @@
         </div>
     </main>
 
+    <div class="mg" id="mediaGallery" role="dialog" aria-modal="true" aria-labelledby="mgTitle" hidden>
+        <div class="mg-backdrop" data-mg-close></div>
+        <div class="mg-panel">
+            <header class="mg-top">
+                <div>
+                    <div class="mg-crumb">youdahe.com / media</div>
+                    <div class="mg-title" id="mgTitle">Media</div>
+                </div>
+                <button class="mg-close" type="button" data-mg-close aria-label="Close">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+            </header>
+            <nav class="mg-tabs" id="mgTabs" aria-label="Filter media"></nav>
+            <div class="mg-body" id="mgBody">
+                <div class="mg-grid" id="mgGrid"></div>
+            </div>
+        </div>
+    </div>
+
     <div class="demo-overlay" id="demoOverlay" onclick="closeDemo(event)">
         <div class="demo-modal">
             <button class="demo-close" onclick="closeDemo(event)">&times;</button>
@@ -269,6 +301,7 @@
     <script src="vendor/confetti.min.js"></script>
     <script src="highfive.js"></script>
     <script src="posts.js"></script>
+    <script src="media.js"></script>
     <script>
         fetch('/api/status').then(r => r.json()).then(d => {
             const el = document.getElementById('statusText');
