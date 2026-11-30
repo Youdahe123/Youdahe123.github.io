@@ -25,7 +25,7 @@
         <section class="recruiter-intro">
             <h1 class="recruiter-title">Hey, thanks for stopping by</h1>
             <p class="recruiter-subtitle">A quick overview of who I am and what I've worked on. Wherever I could, I've linked the report, project, or person behind a claim so you don't have to take my word for it.</p>
-            <p class="status-line"><span class="status-dot"></span>Currently on the data platform team at <span class="hl hl-pink">NMDP</span>, booked through <strong>Nov 2026</strong>, and glad to talk about anything after that. Graduating <strong>June 2028</strong>.</p>
+            <p class="status-line"><span class="status-dot"></span>Joining <span class="hl hl-indigo">Datadog</span> in New York as a software engineer intern for <strong>Summer 2027</strong>, fresh off the data platform team at <span class="hl hl-pink">NMDP</span>. Graduating <strong>June 2028</strong>.</p>
         </section>
 
         <section class="recruiter-section">
@@ -33,9 +33,9 @@
             <p class="recruiter-lede">Four areas I'd love to work in, each with the work behind it:</p>
 
             <div class="target-list">
-                <p><strong>SWE Intern roles</strong>: four internships so far (<span class="hl hl-blue">Medtronic</span>, <span class="hl hl-green">Medica</span>, <span class="hl hl-orange">Liberty Mutual</span>, <span class="hl hl-pink">NMDP</span>). I'm comfortable finding my footing in an unfamiliar codebase and shipping something useful within a summer.</p>
+                <p><strong>SWE Intern roles</strong>: four internships so far (<span class="hl hl-blue">Medtronic</span>, <span class="hl hl-green">Medica</span>, <span class="hl hl-orange">Liberty Mutual</span>, <span class="hl hl-pink">NMDP</span>), with <span class="hl hl-indigo">Datadog</span> next. I'm comfortable finding my footing in an unfamiliar codebase and shipping something useful within a summer.</p>
 
-                <p><strong>Backend engineering</strong>: the on-prem to Kubernetes migration at <span class="hl hl-orange">Liberty Mutual</span>, plus <span class="hl hl-indigo">youdaheDB</span>, a Rust LSM-tree key-value store I built from WAL to SSTable flush, <a href="https://news.algorythm.org/p/building-a-distributed-database-from" target="_blank" rel="noopener noreferrer" class="hl hl-indigo">written up in <em>Algorythm</em></a>, a publication for a community of 20k+ Black software engineers.</p>
+                <p><strong>Backend engineering</strong>: breaking a legacy .NET monolith into Java microservices over gRPC and Kafka at <span class="hl hl-pink">NMDP</span>, the on-prem to Kubernetes migration at <span class="hl hl-orange">Liberty Mutual</span>, plus <span class="hl hl-indigo">youdaheDB</span>, a Rust LSM-tree key-value store I built from WAL to SSTable flush, <a href="https://news.algorythm.org/p/building-a-distributed-database-from" target="_blank" rel="noopener noreferrer" class="hl hl-indigo">written up in <em>Algorythm</em></a>, the publication of a 20k+ member community of Black software engineers.</p>
 
                 <p><strong>ML engineering (research)</strong>: document-intelligence research at <span class="hl hl-purple">Gustavus Adolphus College</span>, presented at four national symposia, plus <span class="hl hl-green">Medica</span>'s RAG pipeline and <a href="pdf/docere_technical_report.pdf" target="_blank" class="hl hl-teal">Docere</a>'s bandit-driven tutoring engine. Research is the one I'm always looking to get back into, so point me at it.</p>
 
@@ -75,23 +75,27 @@
 
             <div class="exp-list">
                 <details class="exp-item">
+                    <summary><span class="exp-title hl hl-indigo">Datadog</span><span class="exp-meta">Incoming SWE Intern · Summer 2027</span></summary>
+                    <p>Software engineer intern in New York, NY, starting Summer 2027.</p>
+                </details>
+                <details class="exp-item">
                     <summary><span class="exp-title hl hl-pink">NMDP</span><span class="exp-meta">SWE Intern · Aug–Nov 2026</span></summary>
-                    <p>Data platform team supporting the donor&ndash;patient matching infrastructure.</p>
+                    <p>Data platform team behind donor&ndash;patient matching. Decomposed the federal data allocation and reporting domain of a legacy C#/.NET monolith into domain-bounded Java microservices over gRPC and Kafka. Prototyped payload compaction and async pipelines to hold sub-second processing latency under high concurrent load on AWS, baselining the current system to find where time and cost accrue. Wrote it up in <a href="post.html?id=mubm80qe">Breaking Down the Monolith in the Middle of a Transplant Match</a>.</p>
                 </details>
 
                 <details class="exp-item">
                     <summary><span class="exp-title hl hl-orange">Liberty Mutual</span><span class="exp-meta">SWE Intern · May–Aug 2026</span></summary>
-                    <p>Built an internal self-service app automating AIX node retirement for the REX platform team, cutting decommission time from 2&ndash;3 weeks to 1 day and retiring 15+ nodes. Also supported the on-prem to Kubernetes migration: StatefulSets, PVC-backed storage, CNI-configured pod networking.</p>
+                    <p>Built an internal self-service app (Node.js, Bash/Linux) automating AIX node retirement for the REX platform team, replacing manual sign-off from up to 20 engineers with probes tracking node availability and connection state. Cut decommission time from 2&ndash;3 weeks to 1 day and retiring 15+ nodes. Also supported the on-prem to Kubernetes migration: StatefulSets, PVC-backed storage, CNI-configured pod networking.</p>
                 </details>
 
                 <details class="exp-item">
                     <summary><span class="exp-title hl hl-green">Medica</span><span class="exp-meta">SWE Intern · Jan–May 2026</span></summary>
-                    <p>Shipped a document ingestion pipeline to production over 50K+ internal documents: chunking, embedding generation, and vector indexing with metadata filtering, at 95% precision and recall on a held-out eval set. Hybrid sparse-dense retrieval and reranking cut onboarding task time from a week to 2 days in QA.</p>
+                    <p>Shipped a Java/Spring document ingestion pipeline to production over 50K+ internal documents with a 9-person team: chunking, embedding generation, and vector indexing with metadata filtering, at 95% precision and recall on a 100+ conversation LLM-as-judge eval set. Hybrid sparse-dense retrieval and cross-encoder reranking cut onboarding task time from a week to 2 days in QA.</p>
                 </details>
 
                 <details class="exp-item">
                     <summary><span class="exp-title hl hl-purple">Gustavus Adolphus College</span><span class="exp-meta">ML Research Assistant · Feb–Jun 2025</span></summary>
-                    <p>Document intelligence for I-9s, W-2s, and tax-exempt forms (LayoutLMv3 + Azure Form Recognizer). 60 to 15 minutes, language-agnostic extraction at 85% field accuracy. Presented at four national symposia.</p>
+                    <p>Sole researcher under two faculty advisors on a voice-conditioned form completion pipeline (LayoutLMv3, Azure Form Recognizer) for I-9s, W-2s, and tax-exempt forms. Cut processing from 60 to 15 minutes with language-agnostic extraction at 85% field accuracy. Presented at Macksey (Johns Hopkins), PRISM (UChicago), and two other national symposia.</p>
                 </details>
 
                 <details class="exp-item">
@@ -113,13 +117,13 @@
                 <div class="skills-row">
                     <span class="skills-label">Frameworks</span>
                     <div class="project-tags">
-                        <span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">LangChain/LangGraph</span><span class="tag">Express</span>
+                        <span class="tag">Spring</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">LangChain/LangGraph</span><span class="tag">gRPC</span><span class="tag">Kafka</span>
                     </div>
                 </div>
                 <div class="skills-row">
                     <span class="skills-label">Tools</span>
                     <div class="project-tags">
-                        <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">AWS</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Qdrant</span><span class="tag">Prometheus/Grafana</span><span class="tag">Git</span>
+                        <span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">AWS</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Qdrant</span><span class="tag">Prometheus/Grafana</span><span class="tag">Git</span><span class="tag">Bash/Linux</span>
                     </div>
                 </div>
             </div>
@@ -170,11 +174,11 @@
                 </details>
                 <details class="faq-item">
                     <summary>Available for fall?</summary>
-                    <p>Not this fall, unfortunately; I'm at NMDP through Nov 2026. I'd still be glad to connect about anything after that.</p>
+                    <p>My NMDP internship wrapped in Nov 2026, so reach out about fall 2027 and I'll let you know where things stand.</p>
                 </details>
                 <details class="faq-item">
                     <summary>Available for summer?</summary>
-                    <p>Same story: I'm booked through Nov 2026. Feel free to reach out anyway and I'll let you know what's open once that wraps up.</p>
+                    <p>Summer 2027 is taken: I'll be at Datadog in New York. Still glad to connect about anything after that.</p>
                 </details>
                 <details class="faq-item">
                     <summary>What kind of roles are you looking for?</summary>
@@ -186,7 +190,7 @@
                 </details>
                 <details class="faq-item">
                     <summary>Open to relocating?</summary>
-                    <p>Happy to. Past internships have taken me to Minnetonka MN, Mounds View MN, Minneapolis MN, and Portsmouth NH.</p>
+                    <p>Happy to. Internships have taken me to Minnetonka MN, Mounds View MN, Minneapolis MN, and Portsmouth NH, with New York NY next.</p>
                 </details>
             </div>
         </section>
