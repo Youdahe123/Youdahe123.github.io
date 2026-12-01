@@ -4,7 +4,6 @@ import adminAuth from './routes/admin-auth.js';
 import aim from './routes/aim.js';
 import daily from './routes/daily.js';
 import highfive from './routes/highfive.js';
-import media from './routes/media.js';
 import notes from './routes/notes.js';
 import photos from './routes/photos.js';
 import posts from './routes/posts.js';
@@ -17,7 +16,6 @@ const ROUTES = {
   '/api/aim': aim,
   '/api/daily': daily,
   '/api/highfive': highfive,
-  '/api/media': media,
   '/api/notes': notes,
   '/api/photos': photos,
   '/api/posts': posts,

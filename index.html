@@ -24,23 +24,6 @@
         </div>
 
         <div class="home-layout">
-        <aside class="home-media prose" aria-label="Media">
-            <div class="mr-head">
-                <h1>Media</h1>
-                <button class="mr-expand" id="mediaExpand" type="button" aria-label="Open all media" title="open all media">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
-                    <span>expand</span>
-                </button>
-            </div>
-            <div class="mr" id="mediaRail">
-                <ul class="mr-track"></ul>
-            </div>
-            <p class="mr-links">
-                <a href="https://www.tiktok.com/@dahe928" target="_blank" rel="noopener noreferrer">tiktok</a>
-                <a href="https://substack.com/@youdahe" target="_blank" rel="noopener noreferrer">substack</a>
-                <a href="writing.html">writing</a>
-            </p>
-        </aside>
         <div class="home-main">
         <div class="prose">
             <p class="intro">Hi! I'm a cs and statistics student at Minnesota State Mankato and an incoming software engineer intern at <a href="https://www.datadoghq.com/" target="_blank" rel="noopener noreferrer">Datadog</a>. I work on backend and data systems: event-driven services over gRPC and Kafka, retrieval pipelines, and <a href="https://youdahedb.dev/" target="_blank" rel="noopener noreferrer">youdaheDB</a>, a distributed database engine in Rust. I also built <a href="pdf/docere_technical_report.pdf" target="_blank" rel="noopener noreferrer">docere</a>, an AI tutoring platform. Always up for a <a href="https://cal.com/youdahe-asfaw-np88fc/30min" target="_blank" rel="noopener noreferrer">chat</a>.</p>
@@ -269,25 +252,6 @@
         </div>
     </main>
 
-    <div class="mg" id="mediaGallery" role="dialog" aria-modal="true" aria-labelledby="mgTitle" hidden>
-        <div class="mg-backdrop" data-mg-close></div>
-        <div class="mg-panel">
-            <header class="mg-top">
-                <div>
-                    <div class="mg-crumb">youdahe.com / media</div>
-                    <div class="mg-title" id="mgTitle">Media</div>
-                </div>
-                <button class="mg-close" type="button" data-mg-close aria-label="Close">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-                </button>
-            </header>
-            <nav class="mg-tabs" id="mgTabs" aria-label="Filter media"></nav>
-            <div class="mg-body" id="mgBody">
-                <div class="mg-grid" id="mgGrid"></div>
-            </div>
-        </div>
-    </div>
-
     <div class="demo-overlay" id="demoOverlay" onclick="closeDemo(event)">
         <div class="demo-modal">
             <button class="demo-close" onclick="closeDemo(event)">&times;</button>
@@ -301,7 +265,6 @@
     <script src="vendor/confetti.min.js"></script>
     <script src="highfive.js"></script>
     <script src="posts.js"></script>
-    <script src="media.js"></script>
     <script>
         fetch('/api/status').then(r => r.json()).then(d => {
             const el = document.getElementById('statusText');
